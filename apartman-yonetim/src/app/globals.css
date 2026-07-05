@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Yaşlı kullanıcılar için büyük ve okunaklı temel yazı boyutu */
+html {
+  font-size: 17px;
+}
+
+body {
+  @apply bg-gray-100 text-gray-900;
+}
+
+/* Sık kullanılan bileşen sınıfları */
+@layer components {
+  .kart {
+    @apply bg-white rounded-2xl shadow p-5;
+  }
+  .buton {
+    @apply inline-block rounded-xl px-5 py-3 text-lg font-bold text-center
+      cursor-pointer transition-colors;
+  }
+  .buton-mavi {
+    @apply buton bg-blue-600 text-white hover:bg-blue-700;
+  }
+  .buton-yesil {
+    @apply buton bg-green-600 text-white hover:bg-green-700;
+  }
+  .buton-kirmizi {
+    @apply buton bg-red-600 text-white hover:bg-red-700;
+  }
+  .buton-gri {
+    @apply buton bg-gray-200 text-gray-800 hover:bg-gray-300;
+  }
+  .girdi {
+    @apply w-full rounded-xl border-2 border-gray-300 px-4 py-3 text-lg
+      focus:border-blue-500 focus:outline-none bg-white;
+  }
+  .etiket {
+    @apply block text-lg font-bold mb-1;
+  }
+  .rozet {
+    @apply inline-block rounded-full px-3 py-1 text-base font-bold;
+  }
+  /* Hukuki uyarı kutusu: sarı zemin */
+  .hukuki-uyari {
+    @apply rounded-xl border-2 border-yellow-400 bg-yellow-100 p-4
+      text-lg font-semibold text-yellow-900;
+  }
+  /* Kritik hata kutusu: kırmızı zemin */
+  .kritik-uyari {
+    @apply rounded-xl border-2 border-red-400 bg-red-100 p-4
+      text-lg font-semibold text-red-900;
+  }
+}
+
+/* Yazdırma (PDF makbuz / karar tutanağı) */
+@media print {
+  .yazdirma-gizle {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}

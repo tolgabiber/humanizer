@@ -8,24 +8,41 @@ banka/IBAN süreçlerini tek panelden yönetir.
 > kolaylaştırmak, **kimin ödediğini/ödemediğini anlık göstermek**, kararları
 > düzenli paylaşmak ve hukuken riskli işlemlerde yöneticiyi önceden uyarmaktır.
 
-## 🚀 Kurulum
+## 🌍 İnternete Kurulum (Önerilen — Vercel + Neon, ücretsiz)
 
-Gereksinim: Node.js 18+
+Uygulama internete kurulunca herkes telefonundan web adresiyle girer;
+Android/iPhone'da **"Ana ekrana ekle"** denildiğinde kendi ikonuyla normal bir
+uygulama gibi açılır (PWA). Uygulama mağazası gerekmez.
+
+1. **Veritabanı (Neon):** https://neon.tech → Google ile ücretsiz hesap açın →
+   yeni proje oluşturun → **Connection string** değerini kopyalayın
+   (`postgresql://...` ile başlar).
+2. **Sunucu (Vercel):** https://vercel.com → GitHub ile giriş yapın →
+   **Add New → Project** → bu depoyu seçin (Import).
+3. Proje ayarlarında:
+   - **Root Directory:** `apartman-yonetim`
+   - **Environment Variables:**
+     - `DATABASE_URL` → Neon'dan kopyaladığınız adres
+     - `SESSION_SECRET` → kendi uyduracağınız uzun rastgele bir metin
+4. **Deploy** butonuna basın. Derleme sırasında tablolar otomatik oluşturulur
+   ve demo verisi yüklenir (`vercel.json` içindeki buildCommand).
+5. Size verilen `https://....vercel.app` adresini WhatsApp'tan paylaşın.
+   Telefonda Chrome ile açıp **⋮ → Ana ekrana ekle** deyin.
+
+**Demo giriş:** kullanıcı adı `yonetici`, şifre `yonetici123`
+(İnternete açtıktan sonra şifreyi mutlaka değiştirin!)
+
+## 💻 Bilgisayarda Çalıştırma (Geliştirme)
+
+Gereksinim: Node.js 18+ ve bir PostgreSQL bağlantısı (Neon'daki veritabanını
+bilgisayardan da kullanabilirsiniz).
 
 ```bash
 cd apartman-yonetim
-cp .env.example .env        # Gizli anahtarı düzenleyin
-npm install
-npx prisma generate
-npx prisma db push          # SQLite veritabanını oluşturur
-npx tsx prisma/seed.ts      # Demo verisini yükler
+cp .env.example .env        # DATABASE_URL ve SESSION_SECRET değerlerini yazın
+npm run kurulum             # kurulum + tablolar + demo verisi
 npm run dev                 # http://localhost:3000
 ```
-
-Tek komutla: `npm run kurulum && npm run dev`
-
-**Demo giriş:** kullanıcı adı `yonetici`, şifre `yonetici123`
-(Gerçek kullanımda şifreyi mutlaka değiştirin.)
 
 ## 📦 İlk Kurulum Verisi (Seed)
 
@@ -124,8 +141,11 @@ gerektirmez, telefonda da çalışır.
 ## 🛠️ Teknik
 
 Next.js 14 (App Router, Server Actions) · TypeScript · Tailwind CSS ·
-Prisma ORM · SQLite (PostgreSQL'e geçiş için `schema.prisma` içinde yalnızca
-`datasource` değiştirilir).
+Prisma ORM · PostgreSQL (Neon/Supabase ücretsiz planlarıyla uyumlu).
+Dekont/fatura görselleri veritabanında saklanır (bulut sunucularda kalıcı
+disk olmadığı için), `/dosya/[id]` üzerinden yalnızca giriş yapmış
+kullanıcılara sunulur. PWA manifesti sayesinde telefonda "Ana ekrana ekle"
+ile uygulama gibi kullanılır.
 
 ## 🗄️ Veritabanı Tabloları
 

@@ -1,12 +1,12 @@
 // Apartman Yönetim Sistemi - Veritabanı Şeması
-// SQLite + Prisma. PostgreSQL'e geçiş için sadece datasource değiştirilir.
+// PostgreSQL (Neon/Supabase gibi ücretsiz bulut veritabanlarıyla çalışır).
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -253,4 +253,16 @@ model Setting {
   value String
 
   @@map("settings")
+}
+
+// ─── Yüklenen Dosyalar (dekont/fatura görselleri) ───────────────────
+// Bulut sunucularda kalıcı disk olmadığı için dosyalar veritabanında saklanır.
+model StoredFile {
+  id        Int      @id @default(autoincrement())
+  name      String
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@map("stored_files")
 }

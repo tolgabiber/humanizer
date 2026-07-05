@@ -6,6 +6,14 @@ import { getCurrentUser } from "@/lib/auth";
 export const metadata: Metadata = {
   title: "Apartman Yönetim Paneli",
   description: "9 daire + 1 dükkan apartman yönetim sistemi",
+  // Telefonda "Ana ekrana ekle" ile uygulama gibi tam ekran açılır
+  appleWebApp: { capable: true, title: "Apartman", statusBarStyle: "default" },
+};
+
+export const viewport = {
+  themeColor: "#1e3a8a",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export const dynamic = "force-dynamic";

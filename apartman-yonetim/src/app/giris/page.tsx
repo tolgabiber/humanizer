@@ -16,6 +16,7 @@ async function login(formData: FormData) {
   cookies().set(SESSION_COOKIE, signSession(user.id), {
     httpOnly: true,
     sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     maxAge: 60 * 60 * 24 * 30, // 30 gün
   });
   await logAction("GIRIS", "user", user.id, `${user.username} giriş yaptı`);

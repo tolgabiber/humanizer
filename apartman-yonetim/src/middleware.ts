@@ -1,7 +1,13 @@
 // Oturum kontrolü: giriş yapmamış kullanıcıları /giris sayfasına yönlendirir.
 import { NextRequest, NextResponse } from "next/server";
 
-const PUBLIC_PATHS = ["/giris", "/_next", "/favicon.ico", "/uploads"];
+const PUBLIC_PATHS = [
+  "/giris",
+  "/_next",
+  "/favicon.ico",
+  "/icon.svg",
+  "/manifest.webmanifest",
+];
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;

@@ -10,6 +10,7 @@
     "lint": "next lint",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
+    "postinstall": "prisma generate",
     "kurulum": "npm install && prisma generate && prisma db push && tsx prisma/seed.ts"
   },
   "prisma": {

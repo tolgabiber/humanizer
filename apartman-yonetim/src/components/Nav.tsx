@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/whatsapp", label: "💬 WhatsApp" },
   { href: "/banka", label: "🏦 Banka" },
   { href: "/raporlar", label: "📊 Raporlar" },
+  { href: "/ayarlar", label: "⚙️ Ayarlar" },
 ];
 
 export default function Nav({ userName }: { userName: string }) {

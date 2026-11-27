@@ -141,7 +141,7 @@ tpl(direction, cat, day, amount, currency, method, acc, counter, contact, projec
   ('GIDER','BAKIM',         23,   7500, 'TRY', 'NAKIT',       1, NULL, NULL, 1,    1, NULL, 'Bakım-onarım')
 )
 INSERT INTO transactions (direction, status, date, amount, currency, method, account_id, counter_account_id,
-                          contact_id, category_id, project_id, branch_id, employee_id, description, source)
+                          contact_id, category_id, project_id, branch_id, employee_id, description, source, forecast)
 SELECT direction,
        CASE WHEN d <= date('now') THEN 'GERCEKLESTI' ELSE 'BEKLIYOR' END,
        d,
@@ -153,7 +153,8 @@ SELECT direction,
        (SELECT id FROM categories WHERE code = cat),
        project, branch, emp,
        descr || CASE WHEN d > date('now') THEN ' (planlanan)' ELSE '' END,
-       'MANUEL'
+       'MANUEL',
+       CASE WHEN d > date('now', '+45 day') THEN 1 ELSE 0 END   -- 45 günden uzağı bütçe tahmini
 FROM (
   SELECT m.n, tpl.*,
          CASE WHEN tpl.day = 31

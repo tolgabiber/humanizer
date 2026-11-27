@@ -148,6 +148,9 @@ CREATE TABLE transactions (
   employee_id INTEGER REFERENCES employees(id),
   document_no TEXT,                           -- Fatura / dekont no
   description TEXT,
+  -- 0: kesinleşmiş (faturası kesilmiş / sözleşmeli) → borç-alacak toplamlarına girer
+  -- 1: bütçe tahmini → sadece nakit projeksiyonunda kullanılır
+  forecast    INTEGER NOT NULL DEFAULT 0,
   source      TEXT NOT NULL DEFAULT 'MANUEL', -- MANUEL | CSV | BANKA | EFATURA | LOGO ...
   created_by  INTEGER REFERENCES users(id),
   created_at  TEXT NOT NULL DEFAULT (datetime('now')),

@@ -195,7 +195,7 @@ export interface UblDocument {
 export function parseUbl(xml: string): UblDocument {
   const isDespatch = /<(?:\w+:)?DespatchAdvice\b/.test(xml);
   const partyName = (p: string) => tag(xml, `${p}/cac:Party/cac:PartyName/cbc:Name`)
-    ?? [tag(xml, `${p}/cac:Party/cac:Person/cbc:FirstName`), tag(xml, `${p}/cac:Party/cac:Person/cbc:FamilyName`)].filter(Boolean).join(" ") || null;
+    ?? ([tag(xml, `${p}/cac:Party/cac:Person/cbc:FirstName`), tag(xml, `${p}/cac:Party/cac:Person/cbc:FamilyName`)].filter(Boolean).join(" ") || null);
   const partyId = (p: string) => {
     const block = tag(xml, `${p}/cac:Party`) ?? "";
     return block.match(/schemeID="(?:VKN|TCKN)"[^>]*>(\d{10,11})</)?.[1] ?? null;

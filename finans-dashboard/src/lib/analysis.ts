@@ -11,7 +11,7 @@
 // ═══════════════════════════════════════════════════════════════════
 import type { Env } from "../types";
 import { addDays, diffDays, loadRates, round2, todayTR, toTRY } from "./util";
-import { buildProjection, fmt, loadAccountBalances, loadSettings } from "./finance";
+import { NOT_INTERNAL_TRANSFER, buildProjection, fmt, loadAccountBalances, loadSettings } from "./finance";
 
 export type Level = "KRITIK" | "UYARI" | "BILGI" | "IYI";
 
@@ -125,7 +125,7 @@ export async function runAnalysis(env: Env, force = false) {
   if (out7 > cash + in7) {
     findings.push({ kod: "ODEME_RISKI", baslik: "Yaklaşan ödeme riski", seviye: "KRITIK", aciklama: `7 gün içindeki ödemeler (${fmt(out7)}) mevcut nakit ve beklenen tahsilatların (${fmt(cash + in7)}) üzerinde.`, oneri: "Ödemeleri önceliklendirin: maaş, SGK, vergi ve çek ödemeleri ertelenemez; tedarikçilerle vade görüşün.", deger: out7 });
   } else if (out7 > cash * 0.5) {
-    findings.push({ kod: "ODEME_RISKI", baslik: "Yoğun ödeme haftası", seviye: "UYARI", aciklama: `7 gün içinde ${fmt(out7)} ödeme var; bu mevcut nakdin %${Math.round((out7 / Math.max(cash, 1)) * 100)}'i.`, deger: out7 });
+    findings.push({ kod: "ODEME_RISKI", baslik: "Yoğun ödeme haftası", seviye: "UYARI", aciklama: `7 gün içinde ${fmt(out7)} ödeme var (mevcut nakde oranı %${Math.round((out7 / Math.max(cash, 1)) * 100)}).`, deger: out7 });
   }
 
   // ── 4) Borç yoğunlaşması (8 haftalık dağılım) ───────────────────
@@ -139,7 +139,7 @@ export async function runAnalysis(env: Env, force = false) {
       kod: "BORC_YOGUNLASMASI",
       baslik: "Borç yoğunlaşması",
       seviye: peak / total8 > 0.35 ? "UYARI" : "BILGI",
-      aciklama: `Önümüzdeki 8 haftanın ödemelerinin %${Math.round((peak / total8) * 100)}'i ${formatDate(addDays(today, peakIdx * 7))} haftasında (${fmt(peak)}).`,
+      aciklama: `${formatDate(addDays(today, peakIdx * 7))} haftasında ${fmt(peak)} ödeme var; önümüzdeki 8 haftalık ödemelerin %${Math.round((peak / total8) * 100)} kadarı bu haftada toplanıyor.`,
       oneri: "Bu haftadaki tedarikçi ödemelerinin bir kısmını sonraki haftalara yaymak için vade görüşmesi yapın.",
       deger: peak,
     });
@@ -181,14 +181,14 @@ export async function runAnalysis(env: Env, force = false) {
     const reasons: string[] = [];
     let score = 0;
     if (daysLate > 0) { score += Math.min(40, daysLate); reasons.push(`${daysLate} gündür geciken ödeme`); }
-    if (exposure > 0 && overdue > 0) { score += Math.min(30, (overdue / exposure) * 60); reasons.push(`açık bakiyenin %${Math.round((overdue / exposure) * 100)}'i gecikmiş`); }
+    if (exposure > 0 && overdue > 0) { score += Math.min(30, (overdue / exposure) * 60); reasons.push(`gecikme oranı %${Math.round((overdue / exposure) * 100)}`); }
     if (q?.bounced) { score += Math.min(30, q.bounced * 25); reasons.push(`${q.bounced} adet karşılıksız/protestolu çek-senet`); }
     if (c.credit_limit > 0 && exposure > c.credit_limit) { score += 10; reasons.push(`risk limiti (${fmt(c.credit_limit)}) aşıldı`); }
     score = Math.round(Math.min(100, score));
     if (!reasons.length) reasons.push("Ödemeler zamanında");
     return {
       id: c.id, ad: c.name, puan: score,
-      seviye: score >= 60 ? "YUKSEK" : score >= 30 ? "ORTA" : "DUSUK",
+      seviye: riskLevel(score),
       gerekce: reasons, acikTutar: round2(exposure), gecikenTutar: round2(overdue),
     };
   }).sort((a, b) => b.puan - a.puan);
@@ -246,12 +246,12 @@ export async function runAnalysis(env: Env, force = false) {
     const share = s.paid12 / totalPaid12;
     const reasons: string[] = [];
     let score = 0;
-    if (share > 0.2) { score += Math.min(50, share * 100); reasons.push(`alımların %${Math.round(share * 100)}'i tek tedarikçide (bağımlılık)`); }
+    if (share > 0.2) { score += Math.min(50, share * 100); reasons.push(`alımlardaki payı %${Math.round(share * 100)} (tedarikçi bağımlılığı)`); }
     if (s.overdue_amt > 0) { score += 30; reasons.push(`${fmt(s.overdue_amt)} gecikmiş ödememiz var (tedarik kesintisi riski)`); }
     if (s.due15 > cash * 0.3) { score += 20; reasons.push(`15 gün içinde ${fmt(s.due15)} ödeme`); }
     score = Math.round(Math.min(100, score));
     if (!reasons.length) reasons.push("Dengeli çalışma");
-    return { id: s.id, ad: s.name, puan: score, seviye: score >= 60 ? "YUKSEK" : score >= 30 ? "ORTA" : "DUSUK", gerekce: reasons, acikTutar: round2(s.open_amt), gecikenTutar: round2(s.overdue_amt) };
+    return { id: s.id, ad: s.name, puan: score, seviye: riskLevel(score), gerekce: reasons, acikTutar: round2(s.open_amt), gecikenTutar: round2(s.overdue_amt) };
   }).sort((a, b) => b.puan - a.puan);
   const topSupplier = suppliers[0];
   if (topSupplier && topSupplier.puan >= 30) {
@@ -265,7 +265,7 @@ export async function runAnalysis(env: Env, force = false) {
        LEFT JOIN accounts a ON a.id = t.account_id
        LEFT JOIN exchange_rates r ON r.currency = t.currency
        WHERE t.direction = 'GIDER' AND t.status = 'BEKLIYOR' AND t.forecast = 0
-         AND (a.type IS NULL OR a.type <> 'KREDI_KARTI')`
+         AND (a.type IS NULL OR a.type <> 'KREDI_KARTI') AND ${NOT_INTERNAL_TRANSFER}`
     ).first<{ s: number }>();
   const givenCheques = await db
     .prepare("SELECT COALESCE(SUM(amount),0) AS s FROM cheques WHERE type='VERILEN' AND status='PORTFOYDE'").first<{ s: number }>();
@@ -276,7 +276,7 @@ export async function runAnalysis(env: Env, force = false) {
     kod: "LIKIDITE",
     baslik: "Likidite riski",
     seviye: currentRatio < 1 ? "KRITIK" : currentRatio < 1.5 ? "UYARI" : "IYI",
-    aciklama: `Cari oran ${currentRatio.toFixed(2)} (hedef ≥ 1,5), nakit oranı ${cashRatio.toFixed(2)} (hedef ≥ 0,2). Kısa vadeli yükümlülükler ${fmt(currentLiabilities)}.`,
+    aciklama: `Cari oran ${currentRatio.toFixed(2).replace(".", ",")} (hedef ≥ 1,5), nakit oranı ${cashRatio.toFixed(2).replace(".", ",")} (hedef ≥ 0,2). Kısa vadeli yükümlülükler ${fmt(currentLiabilities)}.`,
     oneri: currentRatio < 1.5 ? "Kısa vadeli borçların bir kısmını uzun vadeli krediye çevirmeyi (yapılandırma) değerlendirin." : undefined,
     deger: round2(currentRatio),
   });
@@ -290,7 +290,7 @@ export async function runAnalysis(env: Env, force = false) {
     ).bind(today)
     .all<{ id: number; name: string; stock_qty: number; cost: number; unit: string; monthly: number }>();
   const overstock = stock.results
-    .map((p) => ({ ...p, months: p.monthly > 0 ? p.stock_qty / p.monthly : 99 }))
+    .map((p) => ({ ...p, months: p.monthly > 0 ? p.stock_qty / p.monthly : Infinity }))
     .filter((p) => p.months > 6);
   if (overstock.length) {
     const tied = overstock.reduce((s, p) => s + p.stock_qty * p.cost, 0);
@@ -298,7 +298,7 @@ export async function runAnalysis(env: Env, force = false) {
       kod: "ASIRI_STOK",
       baslik: "Aşırı stok riski",
       seviye: tied > cash * 0.2 ? "UYARI" : "BILGI",
-      aciklama: `${overstock.map((p) => `${p.name}: ${p.months >= 99 ? "satış yok" : `${p.months.toFixed(1)} aylık stok`}`).join("; ")}. Stokta bağlı nakit ${fmt(tied)}.`,
+      aciklama: `${overstock.map((p) => `${p.name}: ${p.months === Infinity ? "son 3 ayda satış yok" : `${p.months.toFixed(1)} aylık stok`}`).join("; ")}. Stokta bağlı nakit ${fmt(tied)}.`,
       oneri: "Bu ürünlerde yeni alımı durdurun; kampanya veya toplu satış ile stoğu nakde çevirin.",
       deger: tied,
     });
@@ -410,6 +410,10 @@ async function aiSummary(env: Env, findings: Finding[]): Promise<{ kaynak: strin
   } catch {
     return { kaynak: "kural-motoru", metin: fallback };
   }
+}
+
+function riskLevel(score: number): PartyScore["seviye"] {
+  return score >= 60 ? "YUKSEK" : score >= 30 ? "ORTA" : "DUSUK";
 }
 
 function formatDate(d: string): string {

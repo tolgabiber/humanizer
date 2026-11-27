@@ -27,9 +27,9 @@ INSERT INTO employees (name, title, branch_id) VALUES
 -- Hesaplar (açılış bakiyeleri 12 ay önceki durumdur)
 INSERT INTO accounts (name, type, bank_name, iban, currency, opening_balance, credit_limit, branch_id) VALUES
   ('Merkez Kasa',            'KASA',        NULL,           NULL,                                  'TRY',   40000,      0, 1),
-  ('İş Bankası TL',          'BANKA',       'İş Bankası',   'TR33 0006 4000 0011 2345 6789 01',    'TRY', -650000, 500000, 1),
-  ('Garanti BBVA TL',        'BANKA',       'Garanti BBVA', 'TR55 0006 2000 1234 5678 9012 34',    'TRY',  120000, 250000, 1),
-  ('Garanti POS',            'POS',         'Garanti BBVA', NULL,                                  'TRY',   20000,      0, 1),
+  ('İş Bankası TL',          'BANKA',       'İş Bankası',   'TR33 0006 4000 0011 2345 6789 01',    'TRY',       0, 500000, 1),
+  ('Garanti BBVA TL',        'BANKA',       'Garanti BBVA', 'TR55 0006 2000 1234 5678 9012 34',    'TRY',   40000, 250000, 1),
+  ('Garanti POS',            'POS',         'Garanti BBVA', NULL,                                  'TRY',       0,      0, 1),
   ('Şirket Kredi Kartı',     'KREDI_KARTI', 'İş Bankası',   NULL,                                  'TRY',  -84000, 300000, 1),
   ('İş Bankası USD',         'BANKA',       'İş Bankası',   'TR12 0006 4000 0021 2345 6789 99',    'USD',    3000,      0, 1);
 
@@ -84,30 +84,31 @@ INSERT INTO categories (code, name, direction, has_vat, opex, sort) VALUES
   ('KARGO',        'Kargo',                   'GIDER', 1, 1, 31),
   ('REKLAM',       'Reklam',                  'GIDER', 1, 1, 32),
   ('YAZILIM',      'Yazılım Abonelikleri',    'GIDER', 1, 1, 33),
-  ('DIGER_GIDER',  'Diğer Giderler',          'GIDER', 1, 1, 34);
+  ('DIGER_GIDER',  'Diğer Giderler',          'GIDER', 1, 1, 34),
+  ('VIRMAN',       'Hesaplar Arası Virman',   'GIDER', 0, 0, 99);
 
 -- Ürünler (KDV: %20 genel, %10 tarımsal ürün örneği)
 INSERT INTO products (name, unit, vat_rate, price, cost, stock_qty, external_code) VALUES
   ('Endüstriyel Boya 20L',         'Adet',  20,  4500, 2700,  420, '153.001'),
-  ('Zemin Kaplama',                'm²',    20,   950,  540, 3800, '153.002'),
+  ('Zemin Kaplama',                'm²',    20,   950,  540, 1600, '153.002'),
   ('İzolasyon Paketi',             'Paket', 20, 12500, 7600,   35, '153.003'),
   ('Uygulama Hizmeti',             'Saat',  20,  1800,  850,    0, '600.001'),
-  ('Tarımsal Kaplama Malzemesi',   'Kg',    10,  3200, 2100, 2600, '153.004');
+  ('Tarımsal Kaplama Malzemesi',   'Kg',    10,  3200, 2100,  600, '153.004');
 
 -- ═══ TEKRARLAYAN HAREKETLER: geçmiş 12 ay + gelecek 12 ay ═══════════
 -- m.n > 0 geçmiş ay, m.n < 0 gelecek ay. Bugünden önceki tarihler
 -- GERCEKLESTI, sonrakiler BEKLIYOR olarak yazılır.
 -- Gelecekte 3 aydan sonraki tahsilatlar henüz sözleşmeye bağlanmadığı
--- için %55 oranında öngörülür (temkinli CFO yaklaşımı).
+-- için %85 oranında öngörülür (temkinli CFO yaklaşımı).
 WITH RECURSIVE m(n) AS (SELECT -12 UNION ALL SELECT n + 1 FROM m WHERE n < 11),
 tpl(direction, cat, day, amount, currency, method, acc, counter, contact, project, branch, emp, descr) AS (VALUES
   -- Tahsilatlar
-  ('GELIR','SATIS',         10, 420000, 'TRY', 'EFT',         2, NULL, 1,    2,    1, 1,    'Yıldız İnşaat hakediş tahsilatı'),
-  ('GELIR','CARI_TAHSILAT', 15, 310000, 'TRY', 'HAVALE',      3, NULL, 2,    1,    1, 2,    'Ege Gıda fatura tahsilatı'),
+  ('GELIR','SATIS',         10, 380000, 'TRY', 'EFT',         2, NULL, 1,    2,    1, 1,    'Yıldız İnşaat hakediş tahsilatı'),
+  ('GELIR','CARI_TAHSILAT', 15, 290000, 'TRY', 'HAVALE',      3, NULL, 2,    1,    1, 2,    'Ege Gıda fatura tahsilatı'),
   ('GELIR','CARI_TAHSILAT',  5, 165000, 'TRY', 'FAST',        2, NULL, 3,    1,    2, 3,    'Karadeniz Market cari tahsilat'),
-  ('GELIR','SATIS',         20, 260000, 'TRY', 'EFT',         3, NULL, 4,    1,    1, 2,    'Akdeniz Turizm sözleşme tahsilatı'),
+  ('GELIR','SATIS',         20, 230000, 'TRY', 'EFT',         3, NULL, 4,    1,    1, 2,    'Akdeniz Turizm sözleşme tahsilatı'),
   ('GELIR','CARI_TAHSILAT', 25, 180000, 'TRY', 'HAVALE',      2, NULL, 5,    1,    2, 3,    'Anadolu Toptan cari tahsilat'),
-  ('GELIR','SATIS',         18,   4800, 'USD', 'EFT',         6, NULL, 6,    3,    1, 1,    'Global Export ihracat bedeli'),
+  ('GELIR','SATIS',         18, 204000, 'TRY', 'EFT',         2, NULL, 6,    3,    1, 1,    'Global Export ihracat bedeli (USD 4.800 TL karşılığı)'),
   ('GELIR','SATIS',          7,  32000, 'TRY', 'POS',         4, NULL, NULL, 1,    1, NULL, 'Mağaza POS tahsilatı'),
   ('GELIR','SATIS',         14,  32000, 'TRY', 'POS',         4, NULL, NULL, 1,    1, NULL, 'Mağaza POS tahsilatı'),
   ('GELIR','SATIS',         21,  32000, 'TRY', 'POS',         4, NULL, NULL, 1,    1, NULL, 'Mağaza POS tahsilatı'),
@@ -117,7 +118,7 @@ tpl(direction, cat, day, amount, currency, method, acc, counter, contact, projec
   -- Ödemeler
   ('GIDER','MAAS',           1, 430000, 'TRY', 'HAVALE',      2, NULL, NULL, 1,    1, NULL, 'Personel maaş ödemesi'),
   ('GIDER','SGK',           31, 152000, 'TRY', 'EFT',         2, NULL, NULL, 1,    1, NULL, 'SGK prim ödemesi'),
-  ('GIDER','MUHTASAR',      26,  68000, 'TRY', 'EFT',         2, NULL, NULL, 1,    1, NULL, 'Muhtasar ve prim hizmet beyannamesi'),
+  ('GIDER','MUHTASAR',      26,  68000, 'TRY', 'EFT',         3, NULL, NULL, 1,    1, NULL, 'Muhtasar ve prim hizmet beyannamesi'),
   ('GIDER','KDV',           28,  64000, 'TRY', 'EFT',         2, NULL, NULL, 1,    1, NULL, 'KDV beyannamesi ödemesi'),
   ('GIDER','KIRA',           3,  85000, 'TRY', 'HAVALE',      3, NULL, 11,   1,    1, NULL, 'Merkez ofis kirası'),
   ('GIDER','ELEKTRIK',      12,  19500, 'TRY', 'EFT',         2, NULL, NULL, 1,    1, NULL, 'Elektrik faturası'),
@@ -133,10 +134,13 @@ tpl(direction, cat, day, amount, currency, method, acc, counter, contact, projec
   ('GIDER','KREDI_TAKSIT',  24,  96000, 'TRY', 'EFT',         2, NULL, NULL, 1,    1, NULL, 'İş Bankası ticari kredi taksiti (anapara)'),
   ('GIDER','FAIZ',          24,  31000, 'TRY', 'EFT',         2, NULL, NULL, 1,    1, NULL, 'Ticari kredi faizi'),
   ('GIDER','LEASING',       21,  33500, 'TRY', 'EFT',         3, NULL, NULL, 1,    1, NULL, 'Araç/makine leasing taksiti'),
-  ('GIDER','KARGO',         17,  15800, 'TRY', 'EFT',         2, NULL, 9,    1,    1, NULL, 'Kargo ve lojistik faturası'),
+  ('GIDER','KARGO',         17,  15800, 'TRY', 'EFT',         3, NULL, 9,    1,    1, NULL, 'Kargo ve lojistik faturası'),
   ('GIDER','OFIS',           4,  12500, 'TRY', 'HAVALE',      3, NULL, 8,    1,    1, NULL, 'Ofis sarf malzemesi'),
-  ('GIDER','TEDARIKCI',     20, 245000, 'TRY', 'EFT',         2, NULL, 7,    2,    1, NULL, 'Demir Çelik hammadde ödemesi'),
-  ('GIDER','TEDARIKCI',     27, 180000, 'TRY', 'HAVALE',      3, NULL, 10,   1,    1, NULL, 'Kimya Hammadde ödemesi'),
+  ('GIDER','TEDARIKCI',     20, 245000, 'TRY', 'EFT',         3, NULL, 7,    2,    1, NULL, 'Demir Çelik hammadde ödemesi'),
+  ('GIDER','TEDARIKCI',     27, 180000, 'TRY', 'HAVALE',      2, NULL, 10,   1,    1, NULL, 'Kimya Hammadde ödemesi'),
+  -- Virmanlar (kâr-zararı etkilemez): POS ve kasa bakiyeleri bankaya aktarılır
+  ('GIDER','VIRMAN',        29, 166000, 'TRY', 'HAVALE',      4, 2,    NULL, 1,    1, NULL, 'POS hesabından bankaya aktarım'),
+  ('GIDER','VIRMAN',        13,  14000, 'TRY', 'NAKIT',       1, 2,    NULL, 1,    1, NULL, 'Kasadan bankaya nakit yatırma'),
   ('GIDER','ARAC',           7,   9800, 'TRY', 'EFT',         3, NULL, NULL, 1,    1, NULL, 'Araç sigorta ve kasko'),
   ('GIDER','BAKIM',         23,   7500, 'TRY', 'NAKIT',       1, NULL, NULL, 1,    1, NULL, 'Bakım-onarım')
 )
@@ -147,7 +151,7 @@ SELECT direction,
        d,
        ROUND(amount
              * (1 + (((abs(n) * 37 + day) % 11) - 5) / 100.0)                 -- ±%5 dalgalanma
-             * (CASE WHEN direction = 'GELIR' AND n < -3 THEN 0.55 ELSE 1 END)  -- temkinli gelecek gelir
+             * (CASE WHEN direction = 'GELIR' AND n < -3 THEN 0.85 ELSE 1 END)  -- temkinli gelecek gelir
              , 0),
        currency, method, acc, counter, contact,
        (SELECT id FROM categories WHERE code = cat),
@@ -216,17 +220,17 @@ INSERT INTO orders (order_no, type, contact_id, project_id, branch_id, employee_
 -- Son 3 ayda maliyetler %12 artmış (kârlılık düşüşü senaryosu)
 WITH RECURSIVE m(n) AS (SELECT 0 UNION ALL SELECT n + 1 FROM m WHERE n < 11),
 combo(contact, product, emp, branch, project, qty, day) AS (VALUES
-  (1, 1, 1, 1, 2,  38,  6),
-  (1, 3, 1, 1, 2,   9, 19),
-  (2, 2, 2, 1, 1, 150,  9),
-  (2, 4, 2, 1, 1,  60, 23),
-  (3, 1, 3, 2, 1,  14, 11),
-  (3, 5, 3, 2, 1,  20, 17),
-  (4, 2, 2, 1, 1, 110, 14),
-  (4, 3, 2, 1, 1,   6, 26),
-  (5, 4, 3, 2, 1,  45,  4),
-  (5, 2, 3, 2, 1,  90, 21),
-  (6, 1, 1, 1, 3,  40, 15)
+  (1, 1, 1, 1, 2,   76,  6),
+  (1, 3, 1, 1, 2,   18, 19),
+  (2, 2, 2, 1, 1,  300,  9),
+  (2, 4, 2, 1, 1,  120, 23),
+  (3, 1, 3, 2, 1,   28, 11),
+  (3, 5, 3, 2, 1,   40, 17),
+  (4, 2, 2, 1, 1,  220, 14),
+  (4, 3, 2, 1, 1,   12, 26),
+  (5, 4, 3, 2, 1,   90,  4),
+  (5, 2, 3, 2, 1,  180, 21),
+  (6, 1, 1, 1, 3,   80, 15)
 )
 INSERT INTO sales (date, invoice_no, contact_id, product_id, branch_id, project_id, employee_id, qty, amount, cost, vat_rate)
 SELECT min(date('now', 'start of month', '-' || m.n || ' months', '+' || (c.day - 1) || ' days'), date('now')),

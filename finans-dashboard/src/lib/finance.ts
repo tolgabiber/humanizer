@@ -30,6 +30,14 @@ export interface AccountBalance {
 
 const CASH_TYPES = new Set(["KASA", "BANKA", "POS"]);
 
+/**
+ * Nakit hesapları arası virman (kasa→banka, POS→banka) toplam nakdi
+ * değiştirmez; nakit akışı hesaplarında hariç tutulur. Kredi kartı
+ * borcu ödemesi ise gerçek nakit çıkışıdır ve dahil edilir.
+ */
+export const NOT_INTERNAL_TRANSFER =
+  "(t.counter_account_id IS NULL OR t.counter_account_id NOT IN (SELECT id FROM accounts WHERE type IN ('KASA','BANKA','POS')))";
+
 export async function loadAccountBalances(db: D1Database, rates: Rates): Promise<AccountBalance[]> {
   const { results } = await db
     .prepare(
@@ -142,6 +150,7 @@ export async function collectFlows(
        LEFT JOIN categories cat ON cat.id = t.category_id
        WHERE t.status = 'BEKLIYOR' AND t.date <= ?
          AND (a.type IS NULL OR a.type <> 'KREDI_KARTI')
+         AND ${NOT_INTERNAL_TRANSFER}
          ${includeForecast ? "" : "AND t.forecast = 0"}`
     )
     .bind(end)
@@ -294,7 +303,7 @@ export async function buildDashboard(db: D1Database) {
        FROM transactions t
        JOIN accounts a ON a.id = t.account_id AND a.type <> 'KREDI_KARTI'
        LEFT JOIN exchange_rates r ON r.currency = t.currency
-       WHERE t.status = 'GERCEKLESTI' AND t.date = ?
+       WHERE t.status = 'GERCEKLESTI' AND t.date = ? AND ${NOT_INTERNAL_TRANSFER}
        GROUP BY t.direction`
     )
     .bind(today)
@@ -314,6 +323,7 @@ export async function buildDashboard(db: D1Database) {
        LEFT JOIN exchange_rates r ON r.currency = t.currency
        WHERE t.status = 'BEKLIYOR' AND t.forecast = 0
          AND (a.type IS NULL OR a.type <> 'KREDI_KARTI')
+         AND ${NOT_INTERNAL_TRANSFER}
        GROUP BY t.direction`
     )
     .bind(today)
@@ -449,7 +459,8 @@ export async function buildCalendar(db: D1Database, month: string) {
        LEFT JOIN categories cat ON cat.id = t.category_id
        LEFT JOIN contacts c ON c.id = t.contact_id
        WHERE t.date BETWEEN ? AND ? AND t.status <> 'IPTAL'
-         AND (a.type IS NULL OR a.type <> 'KREDI_KARTI' OR t.direction = 'GIDER')
+         AND (a.type IS NULL OR a.type <> 'KREDI_KARTI')
+         AND ${NOT_INTERNAL_TRANSFER}
        ORDER BY t.date`
     )
     .bind(from, to)

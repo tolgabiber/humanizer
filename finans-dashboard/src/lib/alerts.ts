@@ -6,7 +6,7 @@
 // ═══════════════════════════════════════════════════════════════════
 import type { Env } from "../types";
 import { addDays, diffDays, loadRates, round2, todayTR, toTRY } from "./util";
-import { buildProjection, fmt, loadAccountBalances, loadSettings } from "./finance";
+import { NOT_INTERNAL_TRANSFER, buildProjection, fmt, loadAccountBalances, loadSettings } from "./finance";
 import { taxDeadlines } from "./tax";
 import { dispatchNotification } from "./notify";
 
@@ -61,7 +61,7 @@ export async function computeAlerts(env: Env): Promise<Alert[]> {
        LEFT JOIN categories cat ON cat.id = t.category_id
        LEFT JOIN contacts c ON c.id = t.contact_id
        WHERE t.direction = 'GIDER' AND t.status = 'BEKLIYOR' AND t.date <= ?
-         AND (a.type IS NULL OR a.type <> 'KREDI_KARTI')
+         AND (a.type IS NULL OR a.type <> 'KREDI_KARTI') AND ${NOT_INTERNAL_TRANSFER}
        ORDER BY t.date`
     ).bind(until)
     .all<{ date: string; amount: number; currency: string; description: string | null; code: string | null; cat_name: string | null; contact: string | null }>();
@@ -112,7 +112,7 @@ export async function computeAlerts(env: Env): Promise<Alert[]> {
   // 3) Vergi takvimi (beyanname günleri)
   for (const t of await taxDeadlines(db, today, until)) {
     const days = diffDays(today, t.tarih);
-    alerts.push({ seviye: levelByDays(days), kod: "VERGI_GUNU", baslik: "Vergi günü yaklaşıyor", mesaj: `${t.ad} — son gün ${dmy(t.tarih)}${t.kaydirildi ? " (tatil nedeniyle kaydırıldı)" : ""}`, tarih: t.tarih });
+    alerts.push({ seviye: levelByDays(days), kod: "VERGI_GUNU", baslik: "Vergi günü yaklaşıyor", mesaj: `${t.ad} — son gün ${dmy(t.tarih)}${t.kaydirildi ? ` (asıl tarih ${dmy(t.asilTarih)} hafta sonu/tatil olduğu için kaydırıldı)` : ""}`, tarih: t.tarih });
   }
 
   // 4) Düşük kasa ve negatif nakit günü

@@ -33,12 +33,16 @@ export { LiveHub } from "./lib/live";
 
 const app = new Hono<AppContext>();
 
+// WebSocket yükseltme yanıtının (101) başlıkları değiştirilemez; bu yüzden
+// canlı bağlantı rotası güvenlik başlığı katmanından önce tanımlanır.
+app.get("/api/canli", requireAuth, (c) => liveSocket(c.env, c.req.raw));
+
 app.use(
   "*",
   secureHeaders({
     contentSecurityPolicy: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "https://cdn.jsdelivr.net"],
+      scriptSrc: ["'self'"],
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       imgSrc: ["'self'", "data:"],
@@ -59,7 +63,6 @@ api.route("/auth", authRoutes);
 
 // Bu noktadan sonraki tüm uç noktalar oturum ister
 api.use("*", requireAuth);
-api.get("/canli", (c) => liveSocket(c.env, c.req.raw));
 api.route("/", dashboardRoutes);
 api.route("/islemler", transactionRoutes);
 api.route("/cekler", chequeRoutes);

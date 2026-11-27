@@ -1,1 +1,49 @@
-<!doctype html><title>x</title>
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b64be">
+  <title>Finans Dashboard</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/css/app.css">
+  <!-- Tema tercihi ilk boyamadan önce uygulanır (yanıp sönmeyi önler) -->
+  <script src="/js/theme-init.js"></script>
+  <script src="/vendor/chart-4.4.1.umd.min.js" defer></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <!-- Giriş ekranı -->
+  <section id="login" class="login hidden" aria-label="Giriş">
+    <div class="card">
+      <h1>💼 Finans Dashboard</h1>
+      <p class="muted">Devam etmek için giriş yapın.</p>
+      <form id="login-form" class="form" style="grid-template-columns:1fr">
+        <div id="login-error" class="error-box hidden" role="alert"></div>
+        <div class="field"><label for="l-user">Kullanıcı adı</label><input id="l-user" autocomplete="username" required></div>
+        <div class="field"><label for="l-pass">Şifre</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+        <div class="field hidden" id="l-code-wrap"><label for="l-code">Doğrulama kodu (6 hane)</label><input id="l-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+        <button class="btn primary" type="submit">Giriş Yap</button>
+        <p class="muted small">İlk kurulumda demo hesap: <b>yonetici</b> / <b>Yonetici123</b> — giriş yaptıktan sonra şifrenizi değiştirin.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Uygulama -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menüyü aç">☰</button>
+      <div class="brand">💼 <span id="company">Finans</span> <small id="today"></small></div>
+      <span class="live-dot" id="live-dot" title="Canlı bağlantı"></span>
+      <button class="icon-btn" id="theme-btn" aria-label="Tema değiştir" title="Açık / koyu tema">🌓</button>
+      <button class="icon-btn" id="user-btn" title="Hesabım"><span id="user-name"></span></button>
+    </header>
+    <div class="layout">
+      <nav class="sidenav" id="sidenav" aria-label="Ana menü"></nav>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+</body>
+</html>

@@ -5,6 +5,15 @@ import type { AppContext } from "../types";
 export const todayTR = () => new Date(Date.now() + 3 * 3600_000).toISOString().slice(0, 10);
 export const round2 = (n: number) => Math.round(n * 100) / 100;
 
+/** "1.234,56" (Türkçe) ve "1234.56" biçimlerini sayıya çevirir. */
+export function parseAmount(raw: string | null | undefined): number {
+  let s = String(raw ?? "").trim().replace(/\s|₺|TL/gi, "");
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if ((s.match(/\./g) ?? []).length > 1) s = s.replace(/\./g, "");
+  const n = parseFloat(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
 export const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 export const ayAdi = (m: number | null | undefined) => (m && m >= 1 && m <= 12 ? AYLAR[m - 1] : "-");
 export const bolumAdi = (u: { no: string; type: string }) => (u.type === "DUKKAN" ? "Dükkan" : `Daire ${u.no}`);

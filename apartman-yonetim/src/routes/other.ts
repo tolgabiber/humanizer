@@ -5,6 +5,7 @@ import { managerOnly, requireRole, seesAll } from "../lib/auth";
 import { cashSummary, createReceipt, loadUnits, unitBalances } from "../lib/core";
 import { saveDocument } from "./main";
 import { audit, ayAdi, body, bolumAdi, fillTemplate, settings, tl, todayTR } from "../lib/util";
+import { parseAmount } from "../lib/util";
 
 const r = new Hono<AppContext>();
 const VOTES = ["KABUL", "RET", "CEKIMSER", "KATILMADI"];
@@ -246,7 +247,7 @@ r.put("/banka/hesap", managerOnly, async (c) => {
 r.post("/banka/hareket", managerOnly, async (c) => {
   const f = await c.req.formData();
   const g = (k: string) => { const v = f.get(k); return typeof v === "string" && v !== "" ? v : null; };
-  const amount = Number((g("amount") ?? "").replace(/\./g, "").replace(",", "."));
+  const amount = parseAmount(g("amount"));
   if (!(amount > 0)) return c.json({ hata: "Tutar zorunludur." }, 400);
   let docId: number | null;
   try { docId = await saveDocument(c.env.APTDB, f.get("dekont") as File | null); }

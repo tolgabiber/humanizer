@@ -4,6 +4,7 @@ import type { AppContext } from "../types";
 import { managerOnly, seesAll } from "../lib/auth";
 import { alerts, cashSummary, createReceipt, dueFor, loadUnits, monthStatus, monthlySeries, unitBalances, type Due } from "../lib/core";
 import { audit, body, bolumAdi, round2, todayTR } from "../lib/util";
+import { parseAmount } from "../lib/util";
 
 const r = new Hono<AppContext>();
 const METHODS = ["NAKIT", "BANKA", "FAST_EFT", "ELDEN", "DIGER"];
@@ -231,7 +232,7 @@ r.get("/giderler", seesAll, async (c) => {
 r.post("/giderler", managerOnly, async (c) => {
   const f = await c.req.formData();
   const g = (k: string) => { const v = f.get(k); return typeof v === "string" && v !== "" ? v : null; };
-  const amount = Number((g("amount") ?? "").replace(/\./g, "").replace(",", "."));
+  const amount = parseAmount(g("amount"));
   if (!g("title") || !(amount > 0)) return c.json({ hata: "Gider başlığı ve tutar zorunludur." }, 400);
   let docId: number | null;
   try { docId = await saveDocument(c.env.APTDB, f.get("belge") as File | null); }

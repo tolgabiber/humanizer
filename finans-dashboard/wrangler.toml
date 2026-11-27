@@ -18,14 +18,14 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "FINDB"
 database_name = "finans-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "e3bfd5d1-30fd-4ae4-aef0-54e122d0ef09"
 migrations_dir = "migrations"
 
 # ── KV: Oturumlar ve analiz önbelleği ─────────────────────────────
 # Üretim: npx wrangler kv namespace create SESSIONS  → çıkan id'yi yazın
 [[kv_namespaces]]
 binding = "SESSIONS"
-id = "00000000000000000000000000000000"
+id = "bedb02acda5045b7890f4a64dea08994"
 
 # ── Durable Object: Canlı güncelleme merkezi (WebSocket yayını) ───
 # Bir kullanıcı veri girdiğinde açık olan tüm ekranlar anında yenilenir.

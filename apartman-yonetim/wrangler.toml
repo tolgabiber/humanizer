@@ -13,10 +13,10 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "APTDB"
 database_name = "apartman-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "ba09f882-d153-40c7-b440-032ee0d01656"
 migrations_dir = "migrations"
 
 # Oturumlar: npx wrangler kv namespace create APT_SESSIONS → id buraya
 [[kv_namespaces]]
 binding = "SESSIONS"
-id = "00000000000000000000000000000000"
+id = "d1c440b075004cadaf0df1cb95eeb709"

@@ -1,0 +1,24 @@
+{
+  "name": "finans-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare üzerinde çalışan kurumsal finans yönetim sistemi (CFO Dashboard)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply FINDB --local",
+    "db:seed": "wrangler d1 execute FINDB --local --file=seed/seed.sql",
+    "db:migrate:prod": "wrangler d1 migrations apply FINDB --remote",
+    "db:seed:prod": "wrangler d1 execute FINDB --remote --file=seed/seed.sql",
+    "kurulum": "npm install && npm run db:migrate && npm run db:seed",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.95.0"
+  }
+}

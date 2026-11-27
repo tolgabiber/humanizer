@@ -1,0 +1,74 @@
+# ═══════════════════════════════════════════════════════════════════
+# Finans Dashboard — Cloudflare Workers yapılandırması
+# Kurulum adımları için README.md dosyasına bakın.
+# ═══════════════════════════════════════════════════════════════════
+name = "finans-dashboard"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Arayüz dosyaları (public/). /api/* dışındaki tüm istekler buradan sunulur.
+[assets]
+directory = "public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# ── D1: Ana veritabanı ────────────────────────────────────────────
+# Üretim: npx wrangler d1 create finans-db  → çıkan database_id'yi yazın
+[[d1_databases]]
+binding = "FINDB"
+database_name = "finans-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# ── KV: Oturumlar ve analiz önbelleği ─────────────────────────────
+# Üretim: npx wrangler kv namespace create SESSIONS  → çıkan id'yi yazın
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "00000000000000000000000000000000"
+
+# ── Durable Object: Canlı güncelleme merkezi (WebSocket yayını) ───
+# Bir kullanıcı veri girdiğinde açık olan tüm ekranlar anında yenilenir.
+[[durable_objects.bindings]]
+name = "LIVE"
+class_name = "LiveHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LiveHub"]
+
+# ── Cron: Her gün 06:00 TSİ (03:00 UTC) ───────────────────────────
+# Uyarı üretimi, bildirim kuyruğu, TCMB kur güncellemesi, yedekleme.
+[triggers]
+crons = ["0 3 * * *"]
+
+[vars]
+SIRKET_ADI = "Örnek Ticaret A.Ş."
+
+# ── Opsiyonel servisler ───────────────────────────────────────────
+# Etkinleştirmek için ilgili satırların başındaki # işaretini kaldırın.
+# Kod, bu bağlantılar yoksa ilgili özelliği sessizce devre dışı bırakır.
+
+# Workers AI — finansal analizin Türkçe yorum özeti (ücretsiz katman yeterli)
+# [ai]
+# binding = "AI"
+
+# R2 — günlük otomatik yedek + fatura/dekont arşivi
+#   npx wrangler r2 bucket create finans-yedek
+# [[r2_buckets]]
+# binding = "BACKUPS"
+# bucket_name = "finans-yedek"
+
+# Queues — SMS / e-posta / WhatsApp bildirim kuyruğu (Workers Paid plan)
+#   npx wrangler queues create finans-bildirim
+# [[queues.producers]]
+# binding = "NOTIFY_QUEUE"
+# queue = "finans-bildirim"
+# [[queues.consumers]]
+# queue = "finans-bildirim"
+# max_batch_size = 10
+
+# Gizli anahtarlar (wrangler secret put ADI ile girilir, buraya YAZILMAZ):
+#   WHATSAPP_TOKEN, WHATSAPP_PHONE_ID  → Meta WhatsApp Cloud API
+#   SMS_API_URL, SMS_API_KEY           → Netgsm / İleti Merkezi vb.
+#   EMAIL_API_KEY, EMAIL_FROM          → Resend e-posta servisi

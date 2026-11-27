@@ -1,0 +1,8 @@
+# Cloudflare Workers Static Assets güvenlik başlıkları (arayüz dosyaları için).
+# API yanıtlarının başlıkları src/index.ts içindeki secureHeaders ile verilir.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss: ws:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

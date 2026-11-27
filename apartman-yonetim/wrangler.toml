@@ -1,0 +1,22 @@
+# Apartman Yönetim Paneli — Cloudflare Workers yapılandırması
+name = "apartman-yonetim"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Veritabanı: npx wrangler d1 create apartman-db → database_id buraya
+[[d1_databases]]
+binding = "APTDB"
+database_name = "apartman-db"
+database_id = "ba09f882-d153-40c7-b440-032ee0d01656"
+migrations_dir = "migrations"
+
+# Oturumlar: npx wrangler kv namespace create APT_SESSIONS → id buraya
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "d1c440b075004cadaf0df1cb95eeb709"

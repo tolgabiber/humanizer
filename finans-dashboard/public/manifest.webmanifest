@@ -1,0 +1,11 @@
+{
+  "name": "Finans Dashboard",
+  "short_name": "Finans",
+  "description": "Kurumsal nakit, tahsilat, ödeme ve risk yönetimi",
+  "lang": "tr",
+  "start_url": "/#/dashboard",
+  "display": "standalone",
+  "background_color": "#f4f5f7",
+  "theme_color": "#1b64be",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

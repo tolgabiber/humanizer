@@ -1,0 +1,54 @@
+<template id="s3-template">
+  <style>
+#root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; color: #1B2240; }
+.abs { position: absolute; }
+.baslik { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 900; letter-spacing: -0.03em; line-height: 1.0; }
+.kicker { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 800; font-size: 40px; letter-spacing: 0.12em; }
+.kicker span { background: linear-gradient(transparent 58%, #FFC94A 58%); padding: 0 6px; }
+.rozet { display: inline-block; background: #FF7A1A; border: 7px solid #1B2240; border-radius: 28px; padding: 0 26px; }
+.cip { position: absolute; height: 76px; padding: 0 24px; border: 5px solid #1B2240; border-radius: 40px; background: #FFFFFF;
+       display: flex; align-items: center; gap: 12px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 32px; }
+.cip i { font-style: normal; display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #FF7A1A; border: 4px solid #1B2240; }
+</style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+
+    <div id="s3-baslik" class="baslik" style="top:330px;font-size:120px">Kanı <span class="rozet" style="background:#2F6BFF;color:#FFFFFF">mavi</span></div>
+    <div id="s3-damlalar" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+      <div id="s3-kirmizi" class="abs" style="left:200px;top:590px;width:230px;height:299px"><svg viewBox="0 0 200 260" width="230" height="299"><path d="M100 10 C140 80 180 130 180 175 C180 222 144 255 100 255 C56 255 20 222 20 175 C20 130 60 80 100 10 Z" fill="#FF4F8B" stroke="#1B2240" stroke-width="9"/><path d="M62 160 C62 140 70 124 80 112" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.7"/></svg></div>
+      <div id="s3-carpi" class="abs" style="left:200px;top:610px;width:230px;height:300px">
+        <svg viewBox="0 0 230 300" width="230" height="300"><path id="s3-carpi-1" d="M30 60 L200 250" stroke="#1B2240" stroke-width="22" stroke-linecap="round"/><path id="s3-carpi-2" d="M200 60 L30 250" stroke="#1B2240" stroke-width="22" stroke-linecap="round"/></svg>
+      </div>
+      <div id="s3-mavi" class="abs" style="left:640px;top:590px;width:230px;height:299px"><svg viewBox="0 0 200 260" width="230" height="299"><path d="M100 10 C140 80 180 130 180 175 C180 222 144 255 100 255 C56 255 20 222 20 175 C20 130 60 80 100 10 Z" fill="#2F6BFF" stroke="#1B2240" stroke-width="9"/><path d="M62 160 C62 140 70 124 80 112" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.7"/></svg></div>
+    </div>
+    <div id="s3-elementler" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+      <div id="s3-fe" class="abs" style="left:150px;top:600px;width:330px;height:330px;border:7px solid #1B2240;border-radius:36px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:150px;font-weight:900;line-height:1">Fe</div><div style="font-family:Poppins,sans-serif;font-weight:700;font-size:44px">demir</div></div>
+      <div id="s3-cu" class="abs" style="left:600px;top:600px;width:330px;height:330px;border:7px solid #1B2240;border-radius:36px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:150px;font-weight:900;line-height:1">Cu</div><div style="font-family:Poppins,sans-serif;font-weight:700;font-size:44px">bakır</div></div>
+      <div id="s3-fe-x" class="abs" style="left:150px;top:600px;width:330px;height:330px">
+        <svg viewBox="0 0 330 330" width="330" height="330"><path d="M40 40 L290 290 M290 40 L40 290" stroke="#FF4F8B" stroke-width="24" stroke-linecap="round"/></svg>
+      </div>
+      <div id="s3-cu-ok" class="abs" style="left:870px;top:560px;width:120px;height:120px;border-radius:50%;background:#FF7A1A;border:7px solid #1B2240;display:flex;align-items:center;justify-content:center">
+        <svg viewBox="0 0 100 100" width="70" height="70"><path d="M18 52 L42 76 L84 26" fill="none" stroke="#1B2240" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s3-baslik", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.35, ease: "power3.out"}, 0);
+    tl.fromTo("#s3-kirmizi", {y: -80, opacity: 0}, {y: 0, opacity: 1, duration: 0.45, ease: "bounce.out"}, 0.25);
+    tl.fromTo("#s3-carpi-1", {opacity: 0}, {opacity: 1, duration: 0.12}, 1.1);
+    tl.fromTo("#s3-carpi-2", {opacity: 0}, {opacity: 1, duration: 0.12}, 1.25);
+    tl.fromTo("#s3-mavi", {y: -80, scale: 0.6, opacity: 0}, {y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2.2)", transformOrigin: "50% 100%"}, 2.45);
+    tl.to("#s3-damlalar", {opacity: 0, y: -40, duration: 0.25, ease: "power2.in"}, 3.05);
+    tl.fromTo("#s3-elementler", {opacity: 0}, {opacity: 1, duration: 0.01}, 3.2);
+    tl.fromTo("#s3-fe", {scale: 0.7, opacity: 0}, {scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)"}, 3.25);
+    tl.fromTo("#s3-cu", {scale: 0.7, opacity: 0}, {scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)"}, 3.45);
+    tl.fromTo("#s3-fe-x", {scale: 1.4, opacity: 0}, {scale: 1, opacity: 1, duration: 0.25, ease: "power3.out"}, 4.45);
+    tl.to("#s3-fe", {opacity: 0.45, duration: 0.25}, 4.45);
+    tl.fromTo("#s3-cu-ok", {scale: 0, rotation: -30}, {scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.5)"}, 5.05);
+    tl.to("#s3-cu", {scale: 1.06, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out"}, 5.05);
+    
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

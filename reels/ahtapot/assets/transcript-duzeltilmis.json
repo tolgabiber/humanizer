@@ -1,0 +1,326 @@
+[
+ {
+  "id": "w0",
+  "text": "Bunu",
+  "start": 0.41,
+  "end": 0.47
+ },
+ {
+  "id": "w1",
+  "text": "biliyor",
+  "start": 0.47,
+  "end": 1.29
+ },
+ {
+  "id": "w2",
+  "text": "muydun?",
+  "start": 1.29,
+  "end": 2.21
+ },
+ {
+  "id": "w3",
+  "text": "Ahtapotun",
+  "start": 2.21,
+  "end": 2.84
+ },
+ {
+  "id": "w4",
+  "text": "tam",
+  "start": 2.84,
+  "end": 3.05
+ },
+ {
+  "id": "w5",
+  "text": "üç",
+  "start": 3.05,
+  "end": 3.21
+ },
+ {
+  "id": "w6",
+  "text": "kalbi",
+  "start": 3.21,
+  "end": 3.63
+ },
+ {
+  "id": "w7",
+  "text": "var.",
+  "start": 3.63,
+  "end": 4.0
+ },
+ {
+  "id": "w8",
+  "text": "İki",
+  "start": 4.0,
+  "end": 4.41
+ },
+ {
+  "id": "w9",
+  "text": "kalp,",
+  "start": 4.41,
+  "end": 4.87
+ },
+ {
+  "id": "w10",
+  "text": "kanı",
+  "start": 4.87,
+  "end": 5.26
+ },
+ {
+  "text": "solungaçlara",
+  "start": 5.26,
+  "end": 6.44,
+  "id": "w11"
+ },
+ {
+  "id": "w12",
+  "text": "pompalıyor.",
+  "start": 6.44,
+  "end": 7.76
+ },
+ {
+  "id": "w13",
+  "text": "Üçüncüsü",
+  "start": 7.76,
+  "end": 8.52
+ },
+ {
+  "id": "w14",
+  "text": "ise",
+  "start": 8.52,
+  "end": 8.69
+ },
+ {
+  "id": "w15",
+  "text": "bütün",
+  "start": 8.69,
+  "end": 9.26
+ },
+ {
+  "id": "w16",
+  "text": "vücuda.",
+  "start": 9.26,
+  "end": 9.6
+ },
+ {
+  "id": "w17",
+  "text": "Üstelik",
+  "start": 9.6,
+  "end": 10.3
+ },
+ {
+  "id": "w18",
+  "text": "kanı",
+  "start": 10.3,
+  "end": 10.73
+ },
+ {
+  "id": "w19",
+  "text": "kırmızı",
+  "start": 10.73,
+  "end": 11.56
+ },
+ {
+  "id": "w20",
+  "text": "değil,",
+  "start": 11.56,
+  "end": 12.13
+ },
+ {
+  "id": "w21",
+  "text": "mavi.",
+  "start": 12.13,
+  "end": 12.84
+ },
+ {
+  "id": "w22",
+  "text": "Çünkü",
+  "start": 12.84,
+  "end": 13.24
+ },
+ {
+  "id": "w23",
+  "text": "kanında",
+  "start": 13.24,
+  "end": 14.04
+ },
+ {
+  "id": "w24",
+  "text": "demir",
+  "start": 14.04,
+  "end": 14.2
+ },
+ {
+  "id": "w25",
+  "text": "yerine",
+  "start": 14.2,
+  "end": 14.67
+ },
+ {
+  "id": "w26",
+  "text": "bakır",
+  "start": 14.67,
+  "end": 15.08
+ },
+ {
+  "id": "w27",
+  "text": "var.",
+  "start": 15.08,
+  "end": 15.6
+ },
+ {
+  "id": "w28",
+  "text": "İşin",
+  "start": 15.6,
+  "end": 16.01
+ },
+ {
+  "id": "w29",
+  "text": "en",
+  "start": 16.01,
+  "end": 16.11
+ },
+ {
+  "id": "w30",
+  "text": "ilginç",
+  "start": 16.11,
+  "end": 16.61
+ },
+ {
+  "id": "w31",
+  "text": "yanı:",
+  "start": 16.61,
+  "end": 17.19
+ },
+ {
+  "id": "w32",
+  "text": "Ahtapot",
+  "start": 17.19,
+  "end": 17.78
+ },
+ {
+  "id": "w33",
+  "text": "yüzerken",
+  "start": 17.78,
+  "end": 18.37
+ },
+ {
+  "id": "w34",
+  "text": "ana",
+  "start": 18.37,
+  "end": 18.64
+ },
+ {
+  "id": "w35",
+  "text": "kalbi",
+  "start": 18.64,
+  "end": 19.04
+ },
+ {
+  "id": "w36",
+  "text": "duruyor.",
+  "start": 19.04,
+  "end": 20.0
+ },
+ {
+  "id": "w37",
+  "text": "Bu",
+  "start": 20.0,
+  "end": 20.41
+ },
+ {
+  "id": "w38",
+  "text": "yüzden",
+  "start": 20.41,
+  "end": 20.73
+ },
+ {
+  "id": "w39",
+  "text": "yüzmek",
+  "start": 20.73,
+  "end": 21.28
+ },
+ {
+  "id": "w40",
+  "text": "onu",
+  "start": 21.28,
+  "end": 21.56
+ },
+ {
+  "id": "w41",
+  "text": "çok",
+  "start": 21.56,
+  "end": 21.93
+ },
+ {
+  "id": "w42",
+  "text": "yoruyor.",
+  "start": 21.93,
+  "end": 22.8
+ },
+ {
+  "id": "w43",
+  "text": "Çoğu",
+  "start": 22.8,
+  "end": 23.16
+ },
+ {
+  "id": "w44",
+  "text": "zaman",
+  "start": 23.16,
+  "end": 23.52
+ },
+ {
+  "id": "w45",
+  "text": "yürümeyi",
+  "start": 23.52,
+  "end": 24.4
+ },
+ {
+  "id": "w46",
+  "text": "seçiyor.",
+  "start": 24.4,
+  "end": 25.0
+ },
+ {
+  "id": "w47",
+  "text": "Takip",
+  "start": 25.0,
+  "end": 25.43
+ },
+ {
+  "id": "w48",
+  "text": "et,",
+  "start": 25.43,
+  "end": 25.77
+ },
+ {
+  "id": "w49",
+  "text": "yarın",
+  "start": 25.77,
+  "end": 26.2
+ },
+ {
+  "id": "w50",
+  "text": "yeni",
+  "start": 26.2,
+  "end": 26.55
+ },
+ {
+  "id": "w51",
+  "text": "bir",
+  "start": 26.55,
+  "end": 26.96
+ },
+ {
+  "id": "w52",
+  "text": "bilgiyle",
+  "start": 26.96,
+  "end": 27.5
+ },
+ {
+  "id": "w53",
+  "text": "geliyorum.",
+  "start": 27.5,
+  "end": 28.6
+ }
+]

@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0e0f1a;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas><script type="module">
+const c = document.getElementById('c'), x = c.getContext('2d');
+c.width = innerWidth; c.height = innerHeight;
+window.DUR = 2;
+window.render = (t) => {
+  const W = c.width, H = c.height, k = t / window.DUR;
+  x.fillStyle = '#0e0f1a'; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 12; i++) {           // deterministic rings, a function of t only
+    const r = 80 + i * 60 + k * 120;
+    x.strokeStyle = `hsla(${340 + i * 6}, 90%, ${55 + i * 2}%, ${1 - i / 13})`;
+    x.lineWidth = 10; x.beginPath(); x.arc(W / 2, H * 0.42, r, 0, Math.PI * 2); x.stroke();
+  }
+  x.fillStyle = '#fff'; x.font = '900 130px sans-serif'; x.textAlign = 'center';
+  x.fillText('OPUSCAR', W / 2, H * 0.42 + 45);
+};
+window.render(0); window.READY = true;
+</script></body></html>

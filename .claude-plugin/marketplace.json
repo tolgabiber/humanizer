@@ -1,0 +1,14 @@
+{
+  "name": "tolgabiber",
+  "owner": {
+    "name": "tolgabiber"
+  },
+  "description": "tolgabiber'in Claude eklentileri: Pıtır Reels.",
+  "plugins": [
+    {
+      "name": "pitir-reels",
+      "source": "./pitir-reels",
+      "description": "Pıtır maskotlu Türkçe Instagram Reels üretimi (HyperFrames + Whisper + FFmpeg)."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="400" height="440">
+  <!-- Pıtır: kanal maskotu. Her parça ayrı <g id>, GSAP ile tek tek canlandırılır. -->
+  <g id="pitir">
+    <g id="pitir-kivilcim">
+      <path d="M200 18 L212 52 L246 58 L216 76 L222 110 L200 90 L178 110 L184 76 L154 58 L188 52 Z" fill="#FFC94A" stroke="#1B2240" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+    <g id="pitir-govde">
+      <path d="M200 96 C300 96 352 180 352 268 C352 360 286 418 200 418 C114 418 48 360 48 268 C48 180 100 96 200 96 Z" fill="#FF7A1A" stroke="#1B2240" stroke-width="9"/>
+      <path d="M120 170 C140 140 170 128 196 126" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.55"/>
+    </g>
+    <g id="pitir-kol-sol"><path d="M56 290 C26 300 18 330 30 346" fill="none" stroke="#1B2240" stroke-width="12" stroke-linecap="round"/></g>
+    <g id="pitir-kol-sag"><path d="M344 290 C374 278 384 248 374 230" fill="none" stroke="#1B2240" stroke-width="12" stroke-linecap="round"/></g>
+    <g id="pitir-yanaklar" fill="#FF4F8B" opacity="0.6">
+      <ellipse cx="118" cy="300" rx="26" ry="15"/><ellipse cx="282" cy="300" rx="26" ry="15"/>
+    </g>
+    <g id="pitir-goz-sol">
+      <ellipse cx="148" cy="246" rx="38" ry="46" fill="#FFFFFF" stroke="#1B2240" stroke-width="7"/>
+      <circle id="pitir-bebek-sol" cx="156" cy="254" r="19" fill="#1B2240"/>
+      <circle cx="163" cy="245" r="6" fill="#FFFFFF"/>
+    </g>
+    <g id="pitir-goz-sag">
+      <ellipse cx="252" cy="246" rx="38" ry="46" fill="#FFFFFF" stroke="#1B2240" stroke-width="7"/>
+      <circle id="pitir-bebek-sag" cx="260" cy="254" r="19" fill="#1B2240"/>
+      <circle cx="267" cy="245" r="6" fill="#FFFFFF"/>
+    </g>
+    <g id="pitir-agiz">
+      <path d="M170 322 C185 348 215 348 230 322" fill="#1B2240" stroke="#1B2240" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

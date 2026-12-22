@@ -1,0 +1,7 @@
+{
+  "name": "maarif-egitim-kocu",
+  "version": "1.0.0",
+  "description": "9. sınıf Türkiye Yüzyılı Maarif Modeli (TYMM) eğitim koçu: konu anlatımı, sınav hazırlığı, eksik tespiti ve fasikül hazırlama.",
+  "keywords": ["egitim", "maarif-modeli", "tymm", "9-sinif", "lise", "sinav", "fasikul", "ogretmen", "ogrenci"],
+  "license": "MIT"
+}

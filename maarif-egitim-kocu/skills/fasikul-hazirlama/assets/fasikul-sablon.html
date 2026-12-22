@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>{{DERS}} – {{KONU}} Fasikülü</title>
+<style>
+  :root {
+    --ana: #1f4e79;      /* başlık ve bant rengi */
+    --vurgu: #c0504d;    /* dikkat kutusu */
+    --acik: #eef3f8;     /* kutu zemini */
+    --temel: #2e7d32; --orta: #b7791f; --ileri: #b23b3b;
+  }
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Noto Sans", Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+  .kapak { border: 2px solid var(--ana); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+  .kapak .bant { background: var(--ana); color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: baseline; }
+  .kapak .bant h1 { margin: 0; font-size: 17pt; }
+  .kapak .bant span { font-size: 10pt; opacity: .9; }
+  .kapak .bilgi { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 6px; padding: 8px 14px; font-size: 9.5pt; }
+  .kapak .bilgi div { border-bottom: 1px dotted #888; padding-bottom: 2px; }
+  h2 { color: var(--ana); font-size: 13pt; border-bottom: 2px solid var(--ana); padding-bottom: 2px; margin: 14px 0 6px; }
+  h3 { font-size: 11.5pt; margin: 10px 0 4px; }
+  .kutu { background: var(--acik); border-left: 4px solid var(--ana); border-radius: 4px; padding: 8px 12px; margin: 8px 0; }
+  .dikkat { background: #fbeeee; border-left-color: var(--vurgu); }
+  .dikkat::before { content: "⚠ Dikkat"; display: block; font-weight: 700; color: var(--vurgu); margin-bottom: 2px; }
+  .ornek { border: 1px solid #c9d6e3; border-radius: 6px; padding: 8px 12px; margin: 8px 0; break-inside: avoid; }
+  .ornek .etiket { font-weight: 700; color: var(--ana); }
+  .ornek ol { margin: 4px 0 0 18px; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 10pt; }
+  th, td { border: 1px solid #b8c4d0; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: var(--acik); }
+  .kademe { display: inline-block; color: #fff; font-size: 9pt; font-weight: 700; border-radius: 10px; padding: 1px 10px; margin-right: 6px; }
+  .k-temel { background: var(--temel); } .k-orta { background: var(--orta); } .k-ileri { background: var(--ileri); }
+  .soru { break-inside: avoid; margin: 8px 0 10px; }
+  .soru .no { font-weight: 700; color: var(--ana); margin-right: 4px; }
+  .soru .puan { float: right; font-size: 9pt; color: #555; }
+  .cevap-alani { border: 1px dashed #aab; border-radius: 4px; min-height: 22mm; margin-top: 4px; }
+  .cevap-alani.kisa { min-height: 9mm; }
+  .secenekler { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; margin: 4px 0 0 18px; }
+  .iki-sutun { columns: 2; column-gap: 8mm; }
+  .kesir { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 90%; line-height: 1.1; }
+  .kesir span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px; }
+  .oz-deger td:not(:first-child) { text-align: center; width: 18%; }
+  .sayfa-sonu { break-before: page; }
+  .anahtar { font-size: 10pt; }
+  footer { position: fixed; bottom: -10mm; left: 0; right: 0; text-align: center; font-size: 8pt; color: #888; }
+  @media screen { body { max-width: 210mm; margin: 12px auto; padding: 0 12mm; background: #fff; } }
+</style>
+</head>
+<body>
+
+<!-- 1. KAPAK -->
+<section class="kapak">
+  <div class="bant">
+    <h1>{{DERS}} · {{KONU}}</h1>
+    <span>9. Sınıf · {{TEMA}} · {{FASIKUL_TURU}}</span>
+  </div>
+  <div class="bilgi">
+    <div>Ad Soyad:</div><div>Sınıf:</div><div>No:</div><div>Tarih:</div>
+  </div>
+</section>
+
+<!-- 2. HEDEFLER -->
+<div class="kutu">
+  <strong>Bu fasikülde neler öğreneceğim?</strong>
+  <ul>
+    <!-- TEKRARLA --><li>{{HEDEF}}</li>
+  </ul>
+</div>
+
+<!-- 3. HAZIRLIK -->
+<h2>Hatırlıyor musun?</h2>
+<!-- TEKRARLA -->
+<div class="soru"><span class="no">H{{N}}.</span> {{HAZIRLIK_SORUSU}}<div class="cevap-alani kisa"></div></div>
+
+<!-- 4. KONU ÖZETİ -->
+<h2>Konu Özeti</h2>
+<!-- TEKRARLA: alt başlık + kutu/tablo -->
+<h3>{{ALT_BASLIK}}</h3>
+<div class="kutu">{{OZET_METNI}}</div>
+
+<!-- 5. DİKKAT -->
+<div class="kutu dikkat">{{SIK_YAPILAN_HATALAR}}</div>
+
+<!-- 6. ÇÖZÜMLÜ ÖRNEKLER -->
+<h2>Çözümlü Örnekler</h2>
+<!-- TEKRARLA -->
+<div class="ornek">
+  <span class="etiket">Örnek {{N}}.</span> {{ORNEK_SORU}}
+  <ol><li>{{ADIM}}</li></ol>
+</div>
+
+<!-- 7. ALIŞTIRMALAR -->
+<h2>Alıştırmalar</h2>
+<h3><span class="kademe k-temel">Temel</span></h3>
+<!-- TEKRARLA -->
+<div class="soru"><span class="no">{{N}}.</span> {{SORU}} <span class="puan">{{PUAN}}</span><div class="cevap-alani kisa"></div></div>
+
+<h3><span class="kademe k-orta">Orta</span></h3>
+<!-- TEKRARLA -->
+<div class="soru"><span class="no">{{N}}.</span> {{SORU}} <span class="puan">{{PUAN}}</span><div class="cevap-alani"></div></div>
+
+<h3><span class="kademe k-ileri">İleri</span></h3>
+<!-- TEKRARLA -->
+<div class="soru"><span class="no">{{N}}.</span> {{SENARYO_SORUSU}} <span class="puan">{{PUAN}}</span><div class="cevap-alani"></div></div>
+
+<!-- Çoktan seçmeli örneği (gerekirse):
+<div class="soru"><span class="no">N.</span> Soru kökü
+  <div class="secenekler"><div>A) …</div><div>B) …</div><div>C) …</div><div>D) …</div></div></div>
+-->
+
+<!-- 8. BECERİ KÖŞESİ (isteğe bağlı) -->
+<h2>Beceri Köşesi</h2>
+<div class="kutu">{{ETKINLIK}}</div>
+
+<!-- 9. ÖZ DEĞERLENDİRME -->
+<h2>Kendimi Değerlendiriyorum</h2>
+<table class="oz-deger">
+  <tr><th>Hedef</th><th>Yapabiliyorum</th><th>Biraz desteğe ihtiyacım var</th><th>Tekrar etmeliyim</th></tr>
+  <!-- TEKRARLA --><tr><td>{{HEDEF}}</td><td>☐</td><td>☐</td><td>☐</td></tr>
+</table>
+
+<!-- 10. CEVAP ANAHTARI (ayrı sayfa) -->
+<section class="sayfa-sonu anahtar">
+  <h2>Cevap Anahtarı</h2>
+  <div class="iki-sutun">
+    <!-- TEKRARLA --><p><strong>{{N}}.</strong> {{CEVAP}}</p>
+  </div>
+  <h3>Açık uçlu sorular için puanlama</h3>
+  <table>
+    <tr><th>Soru</th><th>Ölçüt</th><th>Puan</th></tr>
+    <!-- TEKRARLA --><tr><td>{{N}}</td><td>{{OLCUT}}</td><td>{{PUAN}}</td></tr>
+  </table>
+</section>
+
+<footer>{{DERS}} · {{KONU}} · Türkiye Yüzyılı Maarif Modeli'ne uygun hazırlanmıştır</footer>
+</body>
+</html>

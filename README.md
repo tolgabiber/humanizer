@@ -192,3 +192,20 @@ The skill also includes a final "obviously AI generated" audit pass and a second
 ## License
 
 MIT
+
+## Pıtır Reels (pitir-reels plugin)
+
+This repo also ships `pitir-reels`, a Turkish Instagram Reels skill with the Pıtır mascot (HyperFrames + Whisper + FFmpeg). Install it in Claude Code:
+
+```bash
+/plugin install pitir-reels --marketplace tolgabiber/humanizer
+```
+
+Or, on older versions:
+
+```bash
+claude plugin marketplace add tolgabiber/humanizer
+claude plugin install pitir-reels@tolgabiber
+```
+
+Then type `/pitir-reels` or ask "Pıtır'la bir reels yap". See [pitir-reels/skills/pitir-reels/SKILL.md](pitir-reels/skills/pitir-reels/SKILL.md).
